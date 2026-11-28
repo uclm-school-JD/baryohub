@@ -1,4 +1,6 @@
 <x-guest-layout>
+    <h2 class="bh-auth-title">Forgot your password?</h2>
+    <p class="bh-auth-sub">Recover access to your account.</p>
     @php($usesMailLog = config('mail.default') === 'log')
 
     <div class="mb-4 text-sm text-gray-600">
@@ -32,4 +34,5 @@
             </x-primary-button>
         </div>
     </form>
+    <p class="mt-5 text-center text-sm"><a class="font-bold text-teal-800 underline" href="{{ route('login') }}">Back to sign in</a></p>
 </x-guest-layout>

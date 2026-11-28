@@ -1,4 +1,6 @@
 <x-guest-layout>
+    <h2 class="bh-auth-title">Confirm your password</h2>
+    <p class="bh-auth-sub">One more security check before you continue.</p>
     <div class="mb-4 text-sm text-gray-600">
         {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
     </div>

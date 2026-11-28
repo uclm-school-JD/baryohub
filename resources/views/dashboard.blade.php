@@ -14,9 +14,9 @@
         </div>
     </x-slot>
 
-    <div class="min-h-screen bg-slate-50">
+    <div class="min-h-screen bh-app-surface">
         <div class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-700 via-blue-700 to-sky-600 p-7 text-white shadow-xl shadow-blue-900/10 sm:p-10">
+            <section class="relative overflow-hidden rounded-3xl bh-hero p-7 text-white shadow-xl shadow-blue-900/10 sm:p-10">
                 <div class="absolute -right-10 -top-16 h-64 w-64 rounded-full bg-white/10"></div>
                 <div class="absolute -bottom-24 right-32 h-56 w-56 rounded-full bg-cyan-300/10"></div>
 
@@ -25,19 +25,24 @@
                         Welcome, {{ auth()->user()->name }}!
                     </h2>
 
-                    <p class="mt-3 max-w-xl text-sm leading-6 text-blue-100 sm:text-base">
-                        Manage your name, email address, and password.
+                    <p class="mt-3 max-w-xl text-sm leading-6 text-teal-50 sm:text-base">
+                        Your barangay services, documents, updates and personal records — all in one place.
                     </p>
 
                     <a href="{{ route('profile.edit') }}"
-                       class="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-indigo-700 shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-50">
+                       class="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-teal-800 shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-50">
                         Review profile
                         <span aria-hidden="true">→</span>
                     </a>
                 </div>
             </section>
 
-            <div class="flex flex-wrap gap-4"><a class="text-indigo-700 underline" href="{{ route('resident-services.index') }}">Personal data, incidents and notifications</a>@can('manage-staff-access')<a class="text-indigo-700 underline" href="{{ route('capstone.admin.index') }}">Admin management dashboard</a>@endcan</div>
+            <div class="bh-quick-links">
+                <a class="bh-quick-link" href="{{ route('resident-services.index') }}"><span>Personal data, incidents and notifications</span><span aria-hidden="true">→</span></a>
+                @can('manage-staff-access')
+                    <a class="bh-quick-link" href="{{ route('capstone.admin.index') }}"><span>Admin management dashboard</span><span aria-hidden="true">→</span></a>
+                @endcan
+            </div>
             <section aria-labelledby="resident-services-heading" class="space-y-4">
                 <h2 id="resident-services-heading" class="text-xl font-bold text-slate-900">Resident services</h2>
 
@@ -54,18 +59,18 @@
 
                 <div class="grid gap-4 md:grid-cols-3">
                     <a href="{{ route('requests.index') }}#new-request"
-                       class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md">
-                        <h3 class="font-bold text-slate-900">Request a document</h3>
+                       class="bh-service-card rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-teal-400 hover:shadow-md">
+                        <span class="bh-service-icon" aria-hidden="true">▤</span><h3 class="font-bold text-slate-900">Request a document</h3>
                         <p class="mt-2 text-sm leading-6 text-slate-600">Apply for a barangay clearance or certificate.</p>
                     </a>
                     <a href="{{ route('requests.index') }}#request-history"
                        class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md">
-                        <h3 class="font-bold text-slate-900">Track a request</h3>
+                        <span class="bh-service-icon" aria-hidden="true">↗</span><h3 class="font-bold text-slate-900">Track a request</h3>
                         <p class="mt-2 text-sm leading-6 text-slate-600">See the status and history of your requests.</p>
                     </a>
                     <a href="{{ route('barangay-updates.index') }}"
                        class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md">
-                        <h3 class="font-bold text-slate-900">Barangay updates</h3>
+                        <span class="bh-service-icon" aria-hidden="true">◎</span><h3 class="font-bold text-slate-900">Barangay updates</h3>
                         <p class="mt-2 text-sm leading-6 text-slate-600">Read public announcements from your barangay.</p>
                     </a>
                 </div>
@@ -76,7 +81,7 @@
                     <h2 id="office-tools-heading" class="text-xl font-bold text-slate-900">Office tools</h2>
                     <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-indigo-700">
                         @can('process-document-requests')
-                            <li><a class="underline hover:text-indigo-900" href="{{ route('office.requests.index') }}">Office request queue</a></li>
+                            <li><a class="underline hover:text-teal-900" href="{{ route('office.requests.index') }}">Office request queue</a></li>
                         @endcan
                         @can('manage-staff-access')
                             <li><a class="underline hover:text-indigo-900" href="{{ route('admin.staff.index') }}">Manage staff access</a></li>

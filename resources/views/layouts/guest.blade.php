@@ -14,17 +14,23 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
-            </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
-        </div>
+    <body class="bh-guest font-sans antialiased">
+        <main class="bh-auth-shell">
+            <aside class="bh-auth-story">
+                <a href="{{ url('/') }}" class="bh-brand"><x-application-logo class="bh-logo" /><span>BaryoHub<small>Community services portal</small></span></a>
+                <div class="bh-story-copy">
+                    <span class="bh-kicker">BUILT FOR OUR COMMUNITY</span>
+                    <h1>Barangay services,<br>closer to home.</h1>
+                    <p>Request documents, follow your applications, and stay connected with your barangay in one convenient place.</p>
+                    <div class="bh-story-features"><span>✓ Online document requests</span><span>✓ Convenient request tracking</span><span>✓ Community announcements</span></div>
+                </div>
+                <p class="bh-story-footer">BaryoHub · Cebu City · Capstone project</p>
+            </aside>
+            <section class="bh-auth-main">
+                <a href="{{ url('/') }}" class="bh-back">← Back to home</a>
+                <div class="bh-auth-card">{{ $slot }}</div>
+                <p class="bh-auth-footer">BaryoHub · Barangay information and resident services</p>
+            </section>
+        </main>
     </body>
 </html>

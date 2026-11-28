@@ -1,4 +1,6 @@
 <x-guest-layout>
+    <h2 class="bh-auth-title">Verify your email</h2>
+    <p class="bh-auth-sub">Complete this step to access the resident portal.</p>
     @php($usesMailLog = config('mail.default') === 'log')
 
     <div class="mb-4 text-sm text-gray-600">
@@ -26,14 +28,14 @@
             </div>
         </form>
 
-        <a href="{{ route('profile.edit') }}" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        <a href="{{ route('profile.edit') }}" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500">
             {{ __('Change Email Address') }}
         </a>
 
         <form method="POST" action="{{ route('logout') }}" class="ms-auto">
             @csrf
 
-            <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500">
                 {{ __('Log Out') }}
             </button>
         </form>

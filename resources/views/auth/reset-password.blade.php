@@ -1,4 +1,6 @@
 <x-guest-layout>
+    <h2 class="bh-auth-title">Set a new password</h2>
+    <p class="bh-auth-sub">Choose a strong password to secure your account.</p>
     <form method="POST" action="{{ route('password.store') }}">
         @csrf
 
