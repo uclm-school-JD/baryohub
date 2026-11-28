@@ -109,7 +109,7 @@ For a new installation with an empty `APP_KEY`, run `php artisan key:generate`. 
 
 ### 3. Configure MySQL
 
-Create a database named `baryohub_laravel` in phpMyAdmin. Edit the local `.env` file:
+Create a database named `baryohub_laravel` in phpMyAdmin by importing [`database/create-local-mysql.sql`](database/create-local-mysql.sql). Edit the local `.env` file:
 
 ```dotenv
 APP_NAME=BaryoHub
@@ -132,8 +132,9 @@ Use your own local database credentials. Never commit the `.env` file or product
 ### 4. Migrate, build and run
 
 ```powershell
+php artisan config:clear
 php artisan migrate
-php artisan optimize:clear
+php artisan baryohub:db-check
 npm.cmd run build
 php artisan serve
 ```
@@ -188,7 +189,7 @@ The original IT-ELEC school-queue assignments were adapted to the BaryoHub baran
 
 ## Deployment and privacy
 
-Railway is the intended deployment platform. Follow the deployment checklist to configure the PHP runtime, database, HTTPS, application key, SMTP, public web root, asset build and migrations. No verified public live URL is currently documented.
+Railway deployment configuration is included in `railway.toml`, with automatic migrations and MySQL verification. Follow the deployment checklist to configure the PHP runtime, database, HTTPS, application key, SMTP, public web root, asset build and migrations. No verified public live URL is currently documented.
 
 The system handles potentially sensitive resident information. Use fictional records for demonstrations. Before production use, establish authorized access, privacy and retention procedures, secure backups, and a security review. The incident module is not an emergency response service.
 
