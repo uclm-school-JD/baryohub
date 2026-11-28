@@ -1,0 +1,7 @@
+[build]
+builder = "railpack"
+
+[deploy]
+preDeployCommand = ["php artisan config:clear && php artisan migrate --force && php artisan baryohub:db-check"]
+healthcheckPath = "/up"
+healthcheckTimeout = 120
