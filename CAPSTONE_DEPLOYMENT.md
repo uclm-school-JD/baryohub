@@ -1,7 +1,56 @@
-# Deployment checklist
+# BaryoHub database setup and deployment
 
-Working branch: feature/capstone-completion. Framework: Laravel 12. PHP: 8.2 or later.
+Working branch: `feature/capstone-completion`. Laravel 12, PHP 8.2+.
 
-Local setup: composer install; npm ci; copy .env.example to .env if missing; php artisan key:generate; configure database; php artisan migrate; npm run build; php artisan test; php artisan serve.
+## Local XAMPP MySQL
 
-Railway: select the working branch in a web service and provision a MySQL service. Configure APP_ENV=production, APP_DEBUG=false, APP_KEY (generate securely), APP_URL (actual HTTPS URL), database connection values using Railway's service references, and real SMTP settings. Set the web root to public. Use a supported PHP build/runtime, run composer install and npm ci && npm run build during build, and php artisan migrate --force as a controlled deployment step. Verify database backups, HTTPS, email, permissions and application health. Do not commit credentials. Deployment is not verified until a live URL and successful tests are recorded.
+1. Start MySQL and Apache in XAMPP.
+2. In phpMyAdmin (http://localhost/phpmyadmin/), import `database/create-local-mysql.sql` or paste its contents into the server-level SQL tab. It creates the database if absent; it does not erase data.
+3. Run `composer install` and `npm ci`. Copy `.env.example` to `.env` only if absent. Set DB_CONNECTION=mysql, DB_HOST=127.0.0.1, DB_PORT=3306, DB_DATABASE=baryohub_laravel, DB_USERNAME=root and your local password (empty only for default local XAMPP). Remove any obsolete DB_URL override. Generate APP_KEY only if empty.
+4. Back up any existing database before migrating. Run:
+
+```powershell
+php artisan config:clear
+php artisan migrate
+php artisan baryohub:db-check
+npm.cmd run build
+php artisan serve
+```
+
+The verification command requires the mysql connection and PDO driver, runs SELECT 1 and checks required tables. A nonzero exit means the check failed; it does not print credentials. It does not test every application feature. Existing SQLite data is not copied automatically.
+
+## Railway MySQL deployment
+
+Use the existing Railway project if available. Deploy the GitHub repository and select the feature/capstone-completion branch. Add a MySQL database in the same project (or reuse an existing one). The following variables belong in the **BaryoHub web service**, not in the database service. These examples assume the database service is named MySQL; adjust reference names if different.
+
+```dotenv
+APP_NAME=BaryoHub
+APP_ENV=production
+APP_DEBUG=false
+APP_KEY=<unique stable base64 key>
+APP_URL=<actual HTTPS Railway domain>
+DB_CONNECTION=mysql
+DB_HOST=${{MySQL.MYSQLHOST}}
+DB_PORT=${{MySQL.MYSQLPORT}}
+DB_DATABASE=${{MySQL.MYSQLDATABASE}}
+DB_USERNAME=${{MySQL.MYSQLUSER}}
+DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+RAILPACK_PHP_EXTENSIONS=pdo_mysql
+RAILPACK_SKIP_MIGRATIONS=true
+SESSION_SECURE_COOKIE=true
+LOG_CHANNEL=stderr
+```
+
+Generate the key privately with `php artisan key:generate --show` locally (never share it or regenerate an existing deployment key). Remove any stale DB_URL override. Set a real SMTP mailer for actual verification email delivery; never commit secrets. Set APP_URL to the generated domain in the web service's Networking settings.
+
+Railpack detects Laravel, installs dependencies and builds Vite assets. The repository's railway.toml runs migrations and the MySQL verification command before starting the app, with /up as the health check. Skip Railpack's additional startup migrations using the variable above. Back up an existing cloud database before deploying schema changes. The cloud MySQL database is separate from XAMPP; data is not automatically copied.
+
+After deploying, confirm the pre-deploy logs show both MySQL checks OK, check the /up endpoint and test registration, login and document requests with fictional records. Configure backups, authorization and email before handling actual resident data.
+
+## Verification status
+
+- Local database creation SQL: available.
+- MySQL verification command: available; runtime execution not yet confirmed.
+- Railway configuration: available; account provisioning, build and live deployment not yet verified.
+
+Official references: https://docs.railway.com/databases/mysql and https://railpack.com/languages/php/
