@@ -50,7 +50,7 @@ One login form uses the account role to select the default dashboard (an existin
 | Barangay staff | `/staff/dashboard` — office-wide document status counts and recent applications |
 | Administrator | `/admin/dashboard` — resident approvals, staff counts, incident statistics and management links |
 
-Visiting `/dashboard` as staff or administrator redirects to the correct workspace. Public registration creates resident accounts only. Grant administrator access using the documented Artisan command and assign staff through Manage staff access. Test with `php artisan test --filter=RoleDashboardTest`.
+Visiting `/dashboard` as staff or administrator redirects to the correct workspace. Public registration creates resident accounts only. Provision a verified administrator using the documented Artisan command and assign staff through Manage staff access. Test with `php artisan test --filter=RoleDashboardTest`.
 
 ## Technology stack
 
@@ -155,13 +155,17 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Register a test account and
 
 ### 5. Create the first administrator
 
-Register and verify the account first. Replace the sample address with the email you registered:
+To create a new administrator directly in the configured MySQL database, run this interactive command once:
 
 ```powershell
-php artisan baryohub:grant-admin admin@example.test
+php artisan baryohub:create-admin
 ```
 
-Sign in and open **Admin management dashboard**. Approve a resident account before testing document and incident submissions.
+Choose your own name, email and strong password (at least 12 characters, maximum 72 bytes). The password is hidden during entry and stored as a hash. The account is approved and marked email-verified by the trusted operator; no verification message is required. Duplicate emails are not overwritten.
+
+If you already registered the account, use `php artisan baryohub:grant-admin your-email@example.test`. If you control the account and explicitly want to verify it from the terminal, append `--verify` and confirm the prompt. The existing password is preserved.
+
+Sign in to `/admin/dashboard`. Assign staff through Staff management and approve resident accounts before testing document and incident submissions. Accounts persist across normal restarts and migrations; do not run destructive commands such as `migrate:fresh` against an active database. Local and Railway databases require separate provisioning.
 
 ## Testing and QA
 
@@ -170,7 +174,7 @@ php artisan route:list
 php artisan test
 ```
 
-The repository includes feature tests for registration, profile, document requests, barangay announcements, and additional capstone modules (approval, access control, incident handling, printable card and CSV download). Test files are present, but passing results have not been verified.
+The repository includes feature tests for registration, profile, document requests, barangay announcements, role dashboards, administrator provisioning, and additional capstone modules (approval, access control, incident handling, printable card and CSV download). Test files are present, but passing results have not been verified.
 
 Use fictional data to demonstrate the workflow:
 
@@ -186,7 +190,7 @@ Use fictional data to demonstrate the workflow:
 | Member / workstream | Status |
 | --- | --- |
 | Member 1 – Backend (Modules 6–7) | Core resident services and admin backend added; audit logs with date filtering and full staff account lifecycle remain incomplete |
-| Member 2 – Frontend (Modules 6–7) | Resident and admin screens added; full PDS and dedicated admin sidebar remain incomplete; responsive QA pending |
+| Member 2 – Frontend (Modules 6–7) | Resident and admin screens added; full PDS and persistent sidebar across all subpages remain incomplete; role-specific dashboard sidebars are implemented; responsive QA pending |
 | Member 3 – Testing | Feature tests added; full coverage and passing test execution pending |
 | Member 4 – QA and documentation | Guides added; manual QA, CSV compatibility checks and live deployment verification pending |
 

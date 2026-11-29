@@ -9,7 +9,7 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Artisan::command('baryohub:grant-admin {email}', function (): int {
+Artisan::command('baryohub:grant-admin {email} {--verify : Mark the email verified after operator confirmation}', function (): int {
     $user = User::query()->where('email', Str::lower(trim($this->argument('email'))))->first();
 
     if ($user === null) {
@@ -18,7 +18,16 @@ Artisan::command('baryohub:grant-admin {email}', function (): int {
         return 1;
     }
 
+    if ($this->option('verify') && ! $this->confirm('Confirm you control this account and authorize marking its email verified?', false)) {
+        $this->info('Cancelled. No account was changed.');
+        return 1;
+    }
+
     $user->role = User::ROLE_ADMIN;
+    $user->approval_status = 'approved';
+    if ($this->option('verify') && ! $user->hasVerifiedEmail()) {
+        $user->email_verified_at = now();
+    }
     $user->save();
 
     $this->info('Administrator access granted.');
@@ -72,7 +81,11 @@ Artisan::command('baryohub:db-check', function (): int {
 
 
 Artisan::command('baryohub:create-admin', function (): int {
-    if (config('database.default') !== 'mysql') {
+    // In-memory SQLite is accepted only for isolated automated tests.
+    $isolatedTest = app()->runningUnitTests()
+        && config('database.default') === 'sqlite'
+        && config('database.connections.sqlite.database') === ':memory:';
+    if (config('database.default') !== 'mysql' && ! $isolatedTest) {
         $this->error('Select your persistent MySQL database before creating an administrator.');
         return 1;
     }
@@ -88,9 +101,16 @@ Artisan::command('baryohub:create-admin', function (): int {
         return 1;
     }
 
-    if (User::query()->where('email', $email)->exists()) {
+    try {
+        $exists = User::query()->where('email', $email)->exists();
+    } catch (\Throwable $exception) {
+        $this->error('Unable to query accounts. Check database connectivity and migrations.');
+        return 1;
+    }
+
+    if ($exists) {
         $this->error('An account with this email already exists. No existing account was changed.');
-        $this->line('Use baryohub:grant-admin for an existing account and verify its email normally.');
+        $this->line('Use baryohub:grant-admin EMAIL for an existing account. Add --verify only if you control the account.');
         return 1;
     }
 
@@ -124,7 +144,7 @@ Artisan::command('baryohub:create-admin', function (): int {
         return 1;
     }
 
-    $this->info('Administrator account created and saved in MySQL.');
+    $this->info($isolatedTest ? 'Administrator account created in the test database.' : 'Administrator account created and saved in MySQL.');
     $this->line('Sign in using the email and password you selected.');
     return 0;
 })->purpose('Provision a verified administrator securely using interactive credentials');

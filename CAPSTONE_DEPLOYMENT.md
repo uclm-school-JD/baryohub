@@ -19,6 +19,10 @@ php artisan serve
 
 The verification command requires the mysql connection and PDO driver, runs SELECT 1 and checks required tables. A nonzero exit means the check failed; it does not print credentials. It does not test every application feature. Existing SQLite data is not copied automatically.
 
+## Persistent administrator
+
+After local migrations and a successful database check, open a second terminal and run `php artisan baryohub:create-admin`. Enter private credentials and confirm. If an account already exists, use `php artisan baryohub:grant-admin your-email@example.test --verify` only for an account you control; confirm the prompt. Normal migrations and restarts preserve the account. Do not run destructive migrations or reset commands on active databases.
+
 ## Railway MySQL deployment
 
 Use the existing Railway project if available. Deploy the GitHub repository and select the feature/capstone-completion branch. Add a MySQL database in the same project (or reuse an existing one). The following variables belong in the **BaryoHub web service**, not in the database service. These examples assume the database service is named MySQL; adjust reference names if different.
@@ -44,6 +48,8 @@ LOG_CHANNEL=stderr
 Generate the key privately with `php artisan key:generate --show` locally (never share it or regenerate an existing deployment key). Remove any stale DB_URL override. Set a real SMTP mailer for actual verification email delivery; never commit secrets. Set APP_URL to the generated domain in the web service's Networking settings.
 
 Railpack detects Laravel, installs dependencies and builds Vite assets. The repository's railway.toml runs migrations and the MySQL verification command before starting the app, with /up as the health check. Skip Railpack's additional startup migrations using the variable above. Back up an existing cloud database before deploying schema changes. The cloud MySQL database is separate from XAMPP; data is not automatically copied.
+
+After deploying, provision the administrator separately in the Railway web service's authorized interactive terminal (for example Railway SSH if available). Run `php artisan baryohub:create-admin` after migrations. Verify you are targeting the correct cloud database. Do not pass passwords as arguments, put them into source files, or create a default shared administrator. This operator action is not part of automatic deployment.
 
 After deploying, confirm the pre-deploy logs show both MySQL checks OK, check the /up endpoint and test registration, login and document requests with fictional records. Configure backups, authorization and email before handling actual resident data.
 
