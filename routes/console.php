@@ -69,3 +69,62 @@ Artisan::command('baryohub:db-check', function (): int {
         return 1;
     }
 })->purpose('Verify the MySQL connection and required BaryoHub tables');
+
+
+Artisan::command('baryohub:create-admin', function (): int {
+    if (config('database.default') !== 'mysql') {
+        $this->error('Select your persistent MySQL database before creating an administrator.');
+        return 1;
+    }
+
+    $name = trim((string) $this->ask('Administrator name', 'BaryoHub Administrator'));
+    $email = Str::lower(trim((string) $this->ask('Administrator email')));
+    $identity = \Illuminate\Support\Facades\Validator::make(
+        ['name' => $name, 'email' => $email],
+        ['name' => ['required', 'string', 'max:255'], 'email' => ['required', 'email', 'max:255']]
+    );
+    if ($identity->fails()) {
+        $this->error('Enter a valid name and email address.');
+        return 1;
+    }
+
+    if (User::query()->where('email', $email)->exists()) {
+        $this->error('An account with this email already exists. No existing account was changed.');
+        $this->line('Use baryohub:grant-admin for an existing account and verify its email normally.');
+        return 1;
+    }
+
+    $password = $this->secret('Choose a strong password (at least 12 characters)', false);
+    $confirmation = $this->secret('Confirm password', false);
+    $validation = \Illuminate\Support\Facades\Validator::make(
+        ['password' => $password, 'password_confirmation' => $confirmation],
+        ['password' => ['required', 'string', 'min:12', 'confirmed']]
+    );
+    if ($validation->fails() || strlen((string) $password) > 72) {
+        $this->error('Passwords must match, be at least 12 characters, and be no more than 72 bytes.');
+        return 1;
+    }
+
+    if (! $this->confirm('Create this verified administrator in the configured MySQL database?', false)) {
+        $this->info('Cancelled. No account was created.');
+        return 1;
+    }
+
+    try {
+        $user = new User();
+        $user->name = $name;
+        $user->email = $email;
+        $user->password = $password; // User model hashes this attribute.
+        $user->role = User::ROLE_ADMIN;
+        $user->approval_status = 'approved';
+        $user->email_verified_at = now(); // Trusted operator provisions this account.
+        $user->save();
+    } catch (\Throwable $exception) {
+        $this->error('Unable to save the administrator. Check database connectivity, migrations and email uniqueness.');
+        return 1;
+    }
+
+    $this->info('Administrator account created and saved in MySQL.');
+    $this->line('Sign in using the email and password you selected.');
+    return 0;
+})->purpose('Provision a verified administrator securely using interactive credentials');
