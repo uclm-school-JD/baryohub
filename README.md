@@ -40,6 +40,18 @@ Document request statuses: **Pending → In progress / Approved / Rejected → R
 
 New registrations receive the resident role and require administrative approval for document and incident submissions. Existing accounts retain approved status when the new migration is applied.
 
+## Role-specific dashboards
+
+One login form uses the account role to select the default dashboard (an existing intended URL may be honored). Email verification and server-side authorization remain required.
+
+| Role | Dashboard |
+| --- | --- |
+| Resident | `/dashboard` — personal request counts, notifications, personal data and resident services |
+| Barangay staff | `/staff/dashboard` — office-wide document status counts and recent applications |
+| Administrator | `/admin/dashboard` — resident approvals, staff counts, incident statistics and management links |
+
+Visiting `/dashboard` as staff or administrator redirects to the correct workspace. Public registration creates resident accounts only. Grant administrator access using the documented Artisan command and assign staff through Manage staff access. Test with `php artisan test --filter=RoleDashboardTest`.
+
 ## Technology stack
 
 | Layer | Technology |

@@ -43,6 +43,15 @@ class User extends Authenticatable implements MustVerifyEmail
         'remember_token',
     ];
 
+    public function dashboardRoute(): string
+    {
+        return match ($this->role) {
+            self::ROLE_ADMIN => 'admin.dashboard',
+            self::ROLE_STAFF => 'staff.dashboard',
+            default => 'dashboard',
+        };
+    }
+
     /** @return HasMany<DocumentRequest, $this> */
     public function documentRequests(): HasMany
     {

@@ -21,6 +21,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::define('view-staff-dashboard', fn (User $user): bool => $user->role === User::ROLE_STAFF);
         Gate::define('process-document-requests', fn (User $user): bool => in_array($user->role, [User::ROLE_STAFF, User::ROLE_ADMIN], true));
         Gate::define('manage-staff-access', fn (User $user): bool => $user->role === User::ROLE_ADMIN);
         Gate::define('publish-barangay-updates', fn (User $user): bool => $user->role === User::ROLE_ADMIN);

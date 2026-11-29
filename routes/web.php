@@ -1,13 +1,12 @@
 <?php
 
-use App\Enums\DocumentRequestStatus;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\BarangayUpdateController as AdminBarangayUpdateController;
 use App\Http\Controllers\Admin\StaffAccessController;
 use App\Http\Controllers\BarangayUpdateController;
 use App\Http\Controllers\DocumentRequestController;
 use App\Http\Controllers\Office\DocumentRequestController as OfficeDocumentRequestController;
 use App\Http\Controllers\ProfileController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -15,14 +14,11 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('/dashboard', function (Request $request) {
-        $requests = $request->user()->documentRequests();
-
-        return view('dashboard', [
-            'pendingRequests' => (clone $requests)->where('status', DocumentRequestStatus::Pending->value)->count(),
-            'readyRequests' => $requests->where('status', DocumentRequestStatus::ReadyForPickup->value)->count(),
-        ]);
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/staff/dashboard', [DashboardController::class, 'staff'])
+        ->middleware('can:view-staff-dashboard')->name('staff.dashboard');
+    Route::get('/admin/dashboard', [DashboardController::class, 'admin'])
+        ->middleware('can:manage-staff-access')->name('admin.dashboard');
 
     Route::get('/requests', [DocumentRequestController::class, 'index'])->name('requests.index');
     Route::post('/requests', [DocumentRequestController::class, 'store'])->name('requests.store');

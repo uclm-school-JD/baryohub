@@ -12,13 +12,21 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-5 sm:-my-px sm:ms-8 lg:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard', 'staff.dashboard', 'admin.dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
                     @if (auth()->user()->hasVerifiedEmail())
-                        <x-nav-link :href="route('requests.index')" :active="request()->routeIs('requests.index')">Documents</x-nav-link>
-                        <x-nav-link :href="route('resident-services.index')" :active="request()->routeIs('resident-services.index')">Resident services</x-nav-link>
-                        <x-nav-link :href="route('barangay-updates.index')" :active="request()->routeIs('barangay-updates.index')">Updates</x-nav-link>
+                        @if (auth()->user()->role === \App\Models\User::ROLE_RESIDENT)
+                            <x-nav-link :href="route('requests.index')" :active="request()->routeIs('requests.index')">Documents</x-nav-link>
+                            <x-nav-link :href="route('resident-services.index')" :active="request()->routeIs('resident-services.*')">Resident services</x-nav-link>
+                            <x-nav-link :href="route('barangay-updates.index')" :active="request()->routeIs('barangay-updates.index')">Updates</x-nav-link>
+                        @endif
+                        @can('process-document-requests')
+                            <x-nav-link :href="route('office.requests.index')" :active="request()->routeIs('office.requests.*')">Office queue</x-nav-link>
+                        @endcan
+                        @can('manage-staff-access')
+                            <x-nav-link :href="route('capstone.admin.index')" :active="request()->routeIs('capstone.admin.*')">Management</x-nav-link>
+                        @endcan
                     @endif
 
                 </div>
@@ -76,13 +84,21 @@
     <!-- Responsive Navigation Menu -->
     <div id="mobile-navigation" :class="{'block': open, 'hidden': ! open}" class="hidden lg:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard', 'staff.dashboard', 'admin.dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
                     @if (auth()->user()->hasVerifiedEmail())
-                        <x-responsive-nav-link :href="route('requests.index')" :active="request()->routeIs('requests.index')">Documents</x-responsive-nav-link>
-                        <x-responsive-nav-link :href="route('resident-services.index')" :active="request()->routeIs('resident-services.index')">Resident services</x-responsive-nav-link>
-                        <x-responsive-nav-link :href="route('barangay-updates.index')" :active="request()->routeIs('barangay-updates.index')">Updates</x-responsive-nav-link>
+                        @if (auth()->user()->role === \App\Models\User::ROLE_RESIDENT)
+                            <x-responsive-nav-link :href="route('requests.index')" :active="request()->routeIs('requests.index')">Documents</x-responsive-nav-link>
+                            <x-responsive-nav-link :href="route('resident-services.index')" :active="request()->routeIs('resident-services.*')">Resident services</x-responsive-nav-link>
+                            <x-responsive-nav-link :href="route('barangay-updates.index')" :active="request()->routeIs('barangay-updates.index')">Updates</x-responsive-nav-link>
+                        @endif
+                        @can('process-document-requests')
+                            <x-responsive-nav-link :href="route('office.requests.index')" :active="request()->routeIs('office.requests.*')">Office queue</x-responsive-nav-link>
+                        @endcan
+                        @can('manage-staff-access')
+                            <x-responsive-nav-link :href="route('capstone.admin.index')" :active="request()->routeIs('capstone.admin.*')">Management</x-responsive-nav-link>
+                        @endcan
                     @endif
 
         </div>
