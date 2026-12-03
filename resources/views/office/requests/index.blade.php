@@ -70,7 +70,7 @@
                                 </option>
                             @endforeach
                         </select>
-                        <x-primary-button class="mt-3">Save status</x-primary-button>
+                        <x-primary-button class="mt-3" :disabled="empty($documentRequest->status->allowedNextStatuses())">Save status</x-primary-button>
                     </form>
                 </article>
             @empty
