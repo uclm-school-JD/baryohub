@@ -11,7 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Railway terminates HTTPS at its reverse proxy. Trust only the
+        // forwarded protocol, not client-supplied host or IP headers.
+        if (env('RAILWAY_ENVIRONMENT_ID')) {
+            $middleware->trustProxies(at: '*', headers: \Illuminate\Http\Request::HEADER_X_FORWARDED_PROTO);
+        }
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
