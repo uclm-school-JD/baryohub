@@ -36,13 +36,14 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $user = User::create([
+        $user = new User([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
         ]);
 
-        \Illuminate\Support\Facades\DB::table('users')->where('id', $user->id)->update(['approval_status' => 'pending']);
+        $user->approval_status = 'pending';
+        $user->save();
 
         event(new Registered($user));
 
