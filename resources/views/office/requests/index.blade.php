@@ -64,7 +64,7 @@
                         @method('PATCH')
                         <x-input-label :for="'status-'.$documentRequest->getKey()" value="Request status" />
                         <select id="status-{{ $documentRequest->getKey() }}" name="status" required class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                            @foreach ($statuses as $requestStatus)
+                            @foreach ([$documentRequest->status, ...$documentRequest->status->allowedNextStatuses()] as $requestStatus)
                                 <option value="{{ $requestStatus->value }}" @selected($documentRequest->status === $requestStatus)>
                                     {{ $requestStatus->label() }}
                                 </option>
