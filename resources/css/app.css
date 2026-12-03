@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* BaryoHub civic portal theme — shared by guest and authenticated layouts. */
+:root { --bh-navy:#102c3c; --bh-teal:#087e80; --bh-ink:#183344; --bh-muted:#526777; --bh-paper:#f3f7f7; }
+.bh-guest,.bh-app,.bh-welcome { color:var(--bh-ink); background:var(--bh-paper); }
+.bh-auth-shell { min-height:100vh; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.bh-auth-story { display:flex; flex-direction:column; justify-content:space-between; min-height:100vh; padding:clamp(2rem,5vw,5rem); color:white; background:radial-gradient(circle at 85% 10%,#238e8d 0,transparent 38%),linear-gradient(145deg,#102c3c,#095c62); }
+.bh-brand { display:inline-flex; align-items:center; gap:.75rem; font-size:1.4rem; font-weight:800; text-decoration:none; letter-spacing:-.04em; }
+.bh-brand small { display:block; font-size:.75rem; font-weight:500; letter-spacing:0; opacity:.8; }
+.bh-logo { width:48px;height:48px;flex-shrink:0; }
+.bh-kicker { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.16em; color:#99f6e4; }
+.bh-story-copy { padding-block:3rem; }
+.bh-story-copy h1 { font-size:clamp(2.6rem,4.4vw,4.5rem); line-height:1.08; font-weight:800; letter-spacing:-.055em; margin:1rem 0; }
+.bh-story-copy p { max-width:30rem; color:#d2eeed; line-height:1.8; font-size:1.05rem; }
+.bh-story-features { display:grid; gap:.75rem; margin-top:2rem; font-weight:600; font-size:.9rem; color:#e5fffb; }
+.bh-story-footer,.bh-auth-footer,.bh-app-footer { font-size:.78rem; }
+.bh-story-footer { color:#bce4e1; }
+.bh-auth-main { display:flex; flex-direction:column; justify-content:center; align-items:center; padding:2rem clamp(1.25rem,5vw,5rem); gap:1.5rem; }
+.bh-back { align-self:flex-start; color:#0a676a;font-size:.85rem;font-weight:700; }
+.bh-auth-card { width:min(100%,32rem); border:1px solid #dce7e7; border-radius:1.5rem; background:white; padding:clamp(1.4rem,4vw,2.5rem); box-shadow:0 20px 55px #102c3c0d; }
+.bh-auth-title { font-size:1.85rem;font-weight:800;letter-spacing:-.045em;line-height:1.2; }
+.bh-auth-sub { color:var(--bh-muted);font-size:.9rem;line-height:1.6;margin:.6rem 0 1.5rem; }
+.bh-auth-footer,.bh-app-footer { color:var(--bh-muted);text-align:center; }
+.bh-app-footer { padding:2rem 1rem; }
+.bh-app-surface { background:var(--bh-paper); }
+.bh-nav { border-color:#dce7e7; }
+.bh-brand-nav { color:var(--bh-navy);font-size:1.15rem; }
+.bh-page-header { border-bottom:1px solid #dce7e7; }
+.bh-hero { background:radial-gradient(circle at 95% 0%,#238e8d 0,transparent 42%),linear-gradient(120deg,#102c3c,#09656a); }
+.bh-quick-links { display:flex;flex-wrap:wrap;gap:.8rem; }
+.bh-quick-link { display:flex;align-items:center;gap:1rem;border:1px solid #c5dddc;background:#fff;padding:.85rem 1.1rem;border-radius:.8rem;color:#0b6265;font-size:.875rem;font-weight:700; }
+.bh-service-icon { display:grid;place-items:center;width:2.7rem;height:2.7rem;background:#e0f3ef;color:#0a696c;border-radius:.8rem;margin-bottom:1rem;font-size:1.5rem;font-weight:700; }
+.bh-service-card:hover,.bh-quick-link:hover { border-color:#087e80;box-shadow:0 8px 24px #102c3c12; }
+.bh-app :is(main,header) a:focus-visible,.bh-guest a:focus-visible,.bh-welcome a:focus-visible { outline:3px solid #0d9488;outline-offset:3px; }
+.bh-app main { min-width:0; }
+.bh-app main table { font-size:.875rem; }
+.bh-app main th { background:#e9f3f1;color:#183344; }
+.bh-app main :is(input,select,textarea):focus { border-color:#087e80; }
+.bh-app main :is(.bg-indigo-600,.bg-indigo-700) { background-color:#0b7174; }
+.bh-app main :is(.text-indigo-600,.text-indigo-700) { color:#0a676a; }
+.bh-welcome-shell { max-width:1200px;margin:auto;padding:1.5rem clamp(1rem,4vw,3rem); }
+.bh-welcome-nav { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+.bh-landing-hero { margin-top:2rem;border-radius:2rem;overflow:hidden;padding:clamp(2rem,6vw,5rem);display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center;color:white; }
+.bh-landing-hero h1 { font-size:clamp(2.6rem,5vw,4.8rem);font-weight:800;letter-spacing:-.055em;line-height:1.06;margin:1rem 0; }
+.bh-landing-hero p { color:#d2eeed;line-height:1.75;max-width:32rem; }
+.bh-landing-panel { background:#ffffff14;border:1px solid #ffffff35;padding:1.5rem;border-radius:1.5rem; }
+.bh-landing-panel div { padding:1rem 0;border-bottom:1px solid #ffffff30; }
+.bh-landing-panel div:last-child { border:0; }
+.bh-landing-actions { display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem; }
+.bh-cta { display:inline-flex;align-items:center;justify-content:center;border-radius:.8rem;padding:.85rem 1.25rem;font-size:.9rem;font-weight:700;color:white;background:#096c70;text-decoration:none; }
+.bh-cta-light { background:white;color:#0a676a; }
+.bh-cta-outline { border:1px solid currentColor;background:transparent;color:inherit; }
+.bh-cta:hover { opacity:.88; }
+.bh-landing-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0; }
+.bh-landing-grid article { padding:1.5rem;background:white;border:1px solid #dce7e7;border-radius:1.2rem; }
+.bh-landing-grid h2 { font-size:1.1rem;font-weight:800;margin:.5rem 0; }
+.bh-landing-grid p { font-size:.9rem;line-height:1.6;color:var(--bh-muted); }
+@media(max-width:800px){.bh-auth-shell,.bh-landing-hero{grid-template-columns:1fr}.bh-auth-story{min-height:0;padding:1.5rem}.bh-story-copy{padding:1.4rem 0}.bh-story-copy h1{font-size:2rem}.bh-story-features,.bh-story-footer{display:none}.bh-auth-main{padding:1.5rem 1rem}.bh-landing-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bh-service-card,.bh-quick-link{transition:none}}
+
+/* Role-specific dashboard workspaces */
+.bh-role-shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:1.75rem;max-width:1440px;margin:0 auto;padding:1.75rem clamp(1rem,3vw,2.5rem);align-items:start}
+.bh-role-sidebar{background:#102c3c;color:#e5f5f4;border-radius:1.25rem;padding:1.1rem;position:sticky;top:1rem;min-width:0}
+.bh-role-eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0b7174}
+.bh-role-sidebar .bh-role-eyebrow{color:#9bd6d0}
+.bh-role-identity{display:flex;gap:.65rem;align-items:center;margin:1.2rem 0;padding-bottom:1.15rem;border-bottom:1px solid #ffffff24;min-width:0}
+.bh-role-identity>div{min-width:0}.bh-role-identity strong{display:block;font-size:.88rem}.bh-role-identity small{color:#b2dad6;display:block;font-size:.72rem}
+.bh-role-avatar{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;border-radius:12px;background:#237c7e;color:#fff;font-weight:800}
+.bh-role-nav{display:grid;gap:.25rem}.bh-role-nav a,.bh-role-logout button{display:flex;gap:.7rem;align-items:center;padding:.65rem .7rem;border-radius:.6rem;font-size:.82rem;font-weight:600;line-height:1.35;text-decoration:none}
+.bh-role-nav a span{width:1.15rem;text-align:center;color:#99f6e4;flex-shrink:0}
+.bh-role-nav a:hover,.bh-role-nav .bh-role-active{background:#28646a;color:white}
+.bh-role-logout{border-top:1px solid #ffffff24;margin-top:1rem;padding-top:.6rem}.bh-role-logout button{width:100%;justify-content:space-between;color:#e5f5f4}.bh-role-logout button:hover{background:#28646a}
+.bh-role-content{display:grid;gap:1.3rem;min-width:0}
+.bh-role-heading{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}.bh-role-heading h1{font-size:clamp(1.6rem,3vw,2.25rem);font-weight:800;letter-spacing:-.045em}.bh-role-heading p:last-child{font-size:.9rem;color:var(--bh-muted)}
+.bh-role-verified{font-size:.75rem;padding:.45rem .8rem;background:#d9f2e9;color:#146047;border-radius:999px;font-weight:700}
+.bh-role-hero{border-radius:1.4rem;padding:clamp(1.5rem,4vw,2.6rem);color:white;overflow:hidden}.bh-role-hero h2{font-size:clamp(1.7rem,4vw,2.65rem);font-weight:800;letter-spacing:-.04em;overflow-wrap:anywhere;margin:.6rem 0}.bh-role-hero p{max-width:42rem;color:#d2eeed;line-height:1.6;margin-bottom:1.2rem}
+.bh-role-notice{background:#fff7dd;border:1px solid #f2d38b;border-radius:.9rem;padding:.9rem 1rem;font-size:.88rem;color:#79501a}
+.bh-stat-grid,.bh-action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.bh-stat,.bh-action,.bh-table-card{border:1px solid #dce7e7;border-radius:1rem;background:#fff;padding:1.15rem;min-width:0;box-shadow:0 3px 12px #102c3c06}
+.bh-stat{display:grid;gap:.4rem;align-content:start}.bh-stat-icon{display:grid;place-items:center;width:2rem;height:2rem;border-radius:.6rem;background:#e0f3ef;color:#087e80;font-weight:800}.bh-stat-label{font-size:.82rem;font-weight:600;color:var(--bh-muted)}.bh-stat strong{font-size:1.9rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.bh-stat-link:hover,.bh-action:hover{border-color:#087e80;box-shadow:0 8px 24px #102c3c12}
+.bh-role-section h2{font-size:1.1rem;font-weight:800;margin:0 0 .75rem}.bh-action{display:flex;flex-direction:column;text-decoration:none}.bh-action h3{font-weight:800;font-size:1rem}.bh-action p{color:var(--bh-muted);font-size:.85rem;line-height:1.6;margin:.35rem 0 .85rem}.bh-action-open{margin-top:auto;font-size:.78rem;color:#087174;font-weight:800}
+.bh-role-table{width:100%;text-align:left}.bh-role-table th,.bh-role-table td{padding:.75rem;white-space:nowrap;border-bottom:1px solid #e3ecec}.bh-role-table td{font-size:.8rem}.bh-table-status{display:inline-block;background:#e5f4f0;color:#135f60;font-weight:600;padding:.3rem .55rem;border-radius:.5rem}
+.bh-status-line{display:grid;grid-template-columns:105px minmax(0,1fr) 38px;align-items:center;gap:.7rem;font-size:.8rem}.bh-status-track{background:#e1eceb;height:10px;border-radius:8px;overflow:hidden}.bh-status-track div{background:#087e80;height:100%;border-radius:8px}.bh-status-line strong{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:1050px){.bh-role-shell{grid-template-columns:195px minmax(0,1fr);gap:1rem}.bh-stat-grid,.bh-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.bh-role-shell{grid-template-columns:minmax(0,1fr);padding:1rem}.bh-role-sidebar{position:static}.bh-role-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.bh-role-content{gap:1rem}.bh-stat-grid,.bh-action-grid{gap:.7rem}.bh-stat,.bh-action{padding:.9rem}}
+@media(max-width:420px){.bh-action-grid{grid-template-columns:1fr}.bh-role-nav{grid-template-columns:1fr}}
