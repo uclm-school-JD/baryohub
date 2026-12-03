@@ -2,9 +2,22 @@
 
 **Barangay Information and Resident Services Management System**
 
+![Laravel 12](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white) ![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-06B6D4?logo=tailwindcss&logoColor=white)
+
+[Source code](https://github.com/uclm-school-JD/baryohub/tree/fix/full-system-review) · [Restoration pull request](https://github.com/uclm-school-JD/baryohub/pull/2) · [Automated checks](https://github.com/uclm-school-JD/baryohub/actions) · [Deployment guide](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/CAPSTONE_DEPLOYMENT.md)
+
 BaryoHub is a web-based capstone project at the University of Cebu – Lapu-Lapu and Mandaue (UCLM). It aims to simplify barangay transactions in Cebu City by connecting residents, barangay staff, and administrators through a centralized digital portal.
 
-> **Project status:** Under development / pre-release. The upgraded application is on the [`fix/full-system-review`](https://github.com/uclm-school-JD/baryohub/tree/fix/full-system-review) branch. Features listed below are implemented in source code; full runtime testing, manual QA, and successful live deployment have not yet been verified.
+> **Project status: Pre-release / under verification.** The current application is on the [`fix/full-system-review`](https://github.com/uclm-school-JD/baryohub/tree/fix/full-system-review) branch. The restoration is proposed in [pull request #2](https://github.com/uclm-school-JD/baryohub/pull/2). As of December 3, 2026, the most recently checked automated build/test run failed; a successful live Railway deployment has not been verified. Features below describe source-code implementation, not a guarantee of runtime readiness.
+
+## Latest improvements
+
+- New registrations are saved as pending approval in a single database write.
+- Shared default account seeding has been removed; administrators are provisioned interactively.
+- Document status changes are validated under a database lock; released and rejected requests cannot be reopened.
+- Office status controls display permitted transitions, and notifications are generated on actual changes.
+- Railway HTTPS proxy handling and automated Laravel/Vite checks have been added.
+- The application restoration branch includes the main branch history and is available for review.
 
 ## Objectives
 
@@ -121,7 +134,7 @@ For a new installation with an empty `APP_KEY`, run `php artisan key:generate`. 
 
 ### 3. Configure MySQL
 
-Create a database named `baryohub_laravel` in phpMyAdmin by importing [`database/create-local-mysql.sql`](database/create-local-mysql.sql). Edit the local `.env` file:
+Create a database named `baryohub_laravel` in phpMyAdmin by importing [`database/create-local-mysql.sql`](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/database/create-local-mysql.sql). Edit the local `.env` file:
 
 ```dotenv
 APP_NAME=BaryoHub
@@ -174,7 +187,7 @@ php artisan route:list
 php artisan test
 ```
 
-The repository includes feature tests for registration, profile, document requests, barangay announcements, role dashboards, administrator provisioning, and additional capstone modules (approval, access control, incident handling, printable card and CSV download). GitHub Actions runs the frontend build and PHP feature tests on pushes and pull requests. Passing results and manual QA must still be verified.
+The repository includes feature tests for registration, profile, document requests, barangay announcements, role dashboards, administrator provisioning, and additional capstone modules (approval, access control, incident handling, printable card and CSV download). GitHub Actions is configured to run the frontend build and PHP feature tests on pushes and pull requests. The run for repair commit `acf2d0f` failed. Inspect the [Actions logs](https://github.com/uclm-school-JD/baryohub/actions), resolve failures, and rerun checks before merging or deploying. Manual QA remains pending.
 
 Use fictional data to demonstrate the workflow:
 
@@ -198,14 +211,14 @@ The original IT-ELEC school-queue assignments were adapted to the BaryoHub baran
 
 ## Documentation
 
-- [Administrator guide](ADMIN_GUIDE.md)
-- [Resident user guide](USER_GUIDE.md)
-- [Demonstration and QA checklist](DEMO.md)
-- [Deployment checklist](CAPSTONE_DEPLOYMENT.md)
+- [Administrator guide](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/ADMIN_GUIDE.md)
+- [Resident user guide](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/USER_GUIDE.md)
+- [Demonstration and QA checklist](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/DEMO.md)
+- [Deployment checklist](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/CAPSTONE_DEPLOYMENT.md)
 
 ## Deployment and privacy
 
-Railway deployment configuration is included in `railway.toml`, with automatic migrations and MySQL verification. Follow the deployment checklist to configure the PHP runtime, database, HTTPS, application key, SMTP, public web root, asset build and migrations. No verified public live URL is currently documented. Deploy the repair branch only after reviewing its checks; the default main branch is not deployable until the restoration pull request is merged.
+Railway deployment configuration is included in [`railway.toml`](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/railway.toml), with automatic migrations and MySQL verification. Configure the web service with the correct application branch, MySQL service references, a stable APP_KEY, the actual HTTPS APP_URL, and production email settings. Follow the deployment checklist to configure the PHP runtime, database, HTTPS, application key, SMTP, public web root, asset build and migrations. No verified public live URL is currently documented. Deploy the repair branch only after its checks pass; if the restoration pull request has not been merged, do not deploy from the default main branch.
 
 The system handles potentially sensitive resident information. Use fictional records for demonstrations. Before production use, establish authorized access, privacy and retention procedures, secure backups, and a security review. The incident module is not an emergency response service.
 
@@ -228,9 +241,11 @@ git push -u origin feature/your-task
 - [x] GitHub repository and upgraded application branch
 - [x] Core resident and administrative source code enhancements
 - [x] Basic administrator, resident, demo and deployment guides
-- [x] Additional automated test files
+- [x] Additional automated test files and CI workflow
+- [x] Targeted registration, account seeding, request workflow and HTTPS repairs
 - [ ] Remaining feature gaps and full test coverage
-- [ ] Verified passing tests and manual quality assurance
+- [ ] Resolve failing automated checks and verify passing tests
+- [ ] Complete manual quality assurance
 - [ ] Review and merge upgraded application into the default branch
 - [ ] Successful Railway deployment and verified live link
 - [ ] Final manuscript and presentation slides
