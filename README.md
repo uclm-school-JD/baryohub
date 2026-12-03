@@ -4,7 +4,7 @@
 
 BaryoHub is a web-based capstone project at the University of Cebu – Lapu-Lapu and Mandaue (UCLM). It aims to simplify barangay transactions in Cebu City by connecting residents, barangay staff, and administrators through a centralized digital portal.
 
-> **Project status:** Under development / pre-release. The upgraded application is on the [`feature/capstone-completion`](https://github.com/uclm-school-JD/baryohub/tree/feature/capstone-completion) branch. Features listed below are implemented in source code; full runtime testing, manual QA, and successful live deployment have not yet been verified.
+> **Project status:** Under development / pre-release. The upgraded application is on the [`fix/full-system-review`](https://github.com/uclm-school-JD/baryohub/tree/fix/full-system-review) branch. Features listed below are implemented in source code; full runtime testing, manual QA, and successful live deployment have not yet been verified.
 
 ## Objectives
 
@@ -28,7 +28,7 @@ BaryoHub is a web-based capstone project at the University of Cebu – Lapu-Lapu
 | Analytics | Monthly document-request statistics and CSV export |
 | Resident card | Printable prototype resident record card (not an official government-issued ID) |
 
-Document request statuses: **Pending → In progress / Approved / Rejected → Ready for pickup → Released**. These are available status options; strict transition enforcement is not yet established.
+Document request statuses: **Pending → In progress / Approved / Rejected → Ready for pickup → Released**. Status changes are validated server-side. Pending requests may move directly to ready for pickup; rejected and released requests are terminal.
 
 ## User roles
 
@@ -96,7 +96,7 @@ git --version
 
 ```powershell
 cd C:\xampp\htdocs
-git clone --branch feature/capstone-completion https://github.com/uclm-school-JD/baryohub.git
+git clone --branch fix/full-system-review https://github.com/uclm-school-JD/baryohub.git
 cd baryohub
 code .
 ```
@@ -105,8 +105,8 @@ If the repository is already cloned, first commit or stash local work, then run:
 
 ```powershell
 git fetch origin
-git switch feature/capstone-completion
-git pull origin feature/capstone-completion
+git switch fix/full-system-review
+git pull origin fix/full-system-review
 ```
 
 ### 2. Install dependencies and configure the environment
@@ -174,7 +174,7 @@ php artisan route:list
 php artisan test
 ```
 
-The repository includes feature tests for registration, profile, document requests, barangay announcements, role dashboards, administrator provisioning, and additional capstone modules (approval, access control, incident handling, printable card and CSV download). Test files are present, but passing results have not been verified.
+The repository includes feature tests for registration, profile, document requests, barangay announcements, role dashboards, administrator provisioning, and additional capstone modules (approval, access control, incident handling, printable card and CSV download). GitHub Actions runs the frontend build and PHP feature tests on pushes and pull requests. Passing results and manual QA must still be verified.
 
 Use fictional data to demonstrate the workflow:
 
@@ -205,7 +205,7 @@ The original IT-ELEC school-queue assignments were adapted to the BaryoHub baran
 
 ## Deployment and privacy
 
-Railway deployment configuration is included in `railway.toml`, with automatic migrations and MySQL verification. Follow the deployment checklist to configure the PHP runtime, database, HTTPS, application key, SMTP, public web root, asset build and migrations. No verified public live URL is currently documented.
+Railway deployment configuration is included in `railway.toml`, with automatic migrations and MySQL verification. Follow the deployment checklist to configure the PHP runtime, database, HTTPS, application key, SMTP, public web root, asset build and migrations. No verified public live URL is currently documented. Deploy the repair branch only after reviewing its checks; the default main branch is not deployable until the restoration pull request is merged.
 
 The system handles potentially sensitive resident information. Use fictional records for demonstrations. Before production use, establish authorized access, privacy and retention procedures, secure backups, and a security review. The incident module is not an emergency response service.
 
@@ -214,8 +214,8 @@ The system handles potentially sensitive resident information. Use fictional rec
 Create a feature branch, make focused changes, run tests, and open a pull request for review. Do not commit credentials or real resident data.
 
 ```powershell
-git switch feature/capstone-completion
-git pull origin feature/capstone-completion
+git switch fix/full-system-review
+git pull origin fix/full-system-review
 git switch -c feature/your-task
 # Make and test your changes
 git add .
