@@ -8,6 +8,8 @@ use App\Models\DocumentRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -44,12 +46,25 @@ class DocumentRequestController extends Controller
             'status' => ['required', Rule::enum(DocumentRequestStatus::class)],
         ]);
 
-        \Illuminate\Support\Facades\DB::transaction(function () use ($documentRequest, $validated) {
-        $changed = $documentRequest->newQuery()
-            ->whereKey($documentRequest->getKey())
-            ->where('status', '!=', $validated['status'])
-            ->update(['status' => $validated['status']]);
-        if ($changed) { \Illuminate\Support\Facades\DB::table('service_notifications')->insert(['user_id'=>$documentRequest->user_id,'message'=>'Document '.$documentRequest->reference.': '.$validated['status'],'created_at'=>now(),'updated_at'=>now()]); }
+        DB::transaction(function () use ($documentRequest, $validated) {
+            $current = DocumentRequest::query()->lockForUpdate()->findOrFail($documentRequest->getKey());
+            $next = DocumentRequestStatus::from($validated['status']);
+
+            if ($current->status === $next) {
+                return;
+            }
+            if (! in_array($next, $current->status->allowedNextStatuses(), true)) {
+                throw ValidationException::withMessages(['status' => 'This status change is not allowed. Refresh the queue and try again.']);
+            }
+
+            $current->status = $next;
+            $current->save();
+            DB::table('service_notifications')->insert([
+                'user_id' => $current->user_id,
+                'message' => 'Document '.$current->reference.': '.$next->value,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
         });
 
         return back()->with('status', "Request {$documentRequest->reference} was updated.");
