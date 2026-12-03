@@ -78,6 +78,26 @@ class DocumentRequestTest extends TestCase
             ->assertSeeText('Ready for pickup');
     }
 
+    public function test_released_document_cannot_be_reopened(): void
+    {
+        $staff = User::factory()->create(['role' => User::ROLE_STAFF]);
+        $resident = User::factory()->create();
+        $document = $resident->documentRequests()->create([
+            'type' => DocumentType::BarangayClearance,
+            'purpose' => 'Test request',
+        ]);
+        $document->status = DocumentRequestStatus::Released;
+        $document->save();
+
+        $this->actingAs($staff)->from(route('office.requests.index'))
+            ->patch(route('office.requests.update', $document), ['status' => 'pending'])
+            ->assertRedirect(route('office.requests.index'))
+            ->assertSessionHasErrors('status');
+
+        $this->assertSame(DocumentRequestStatus::Released, $document->refresh()->status);
+        $this->assertDatabaseMissing('service_notifications', ['user_id' => $resident->id]);
+    }
+
     public function test_residents_do_not_have_access_to_the_office_queue(): void
     {
         $resident = User::factory()->create();
