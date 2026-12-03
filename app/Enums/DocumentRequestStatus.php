@@ -12,6 +12,18 @@ enum DocumentRequestStatus: string
     case Rejected = 'rejected';
     case Released = 'released';
 
+    /** @return list<self> */
+    public function allowedNextStatuses(): array
+    {
+        return match ($this) {
+            self::Pending => [self::InProgress, self::Approved, self::Rejected, self::ReadyForPickup],
+            self::InProgress => [self::Approved, self::Rejected, self::ReadyForPickup],
+            self::Approved => [self::ReadyForPickup, self::Rejected],
+            self::ReadyForPickup => [self::Released],
+            self::Rejected, self::Released => [],
+        };
+    }
+
     public function label(): string
     {
         return match ($this) {
