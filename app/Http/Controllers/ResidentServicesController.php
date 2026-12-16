@@ -27,6 +27,8 @@ class ResidentServicesController extends Controller
             'barangay' => ['required','string','max:100'],
             'address' => ['required','string','max:255'],
             'contact_no' => ['required','string','max:30','regex:/^[+0-9 ()-]+$/'],
+            'postal_code' => ['nullable','digits:4'],
+            'occupation' => ['nullable','string','max:100'],
         ]);
         DB::table('resident_profiles')->upsert(
             [['user_id' => $request->user()->id, ...$data, 'created_at' => now(), 'updated_at' => now()]],

@@ -44,6 +44,7 @@ class LoginRequest extends FormRequest
 
         $credentials = $this->validated();
         $credentials['email'] = Str::lower($credentials['email']);
+        $credentials['is_active'] = true;
 
         if (! Auth::attempt($credentials, $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());

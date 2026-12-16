@@ -33,6 +33,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::middleware('can:manage-staff-access')->group(function () {
             Route::get('/staff', [StaffAccessController::class, 'index'])->name('staff.index');
             Route::patch('/staff/{user}', [StaffAccessController::class, 'update'])->name('staff.update');
+            Route::post('/staff', [StaffAccessController::class, 'store'])->name('staff.store');
+            Route::patch('/staff/{user}/active', [StaffAccessController::class, 'active'])->name('staff.active');
+            Route::post('/staff/{user}/reset', [StaffAccessController::class, 'reset'])->name('staff.reset');
         });
 
         Route::middleware('can:publish-barangay-updates')->group(function () {

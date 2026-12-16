@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Office;
 use App\Enums\DocumentRequestStatus;
 use App\Http\Controllers\Controller;
 use App\Models\DocumentRequest;
+use App\Support\AuditLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -46,7 +47,7 @@ class DocumentRequestController extends Controller
             'status' => ['required', Rule::enum(DocumentRequestStatus::class)],
         ]);
 
-        DB::transaction(function () use ($documentRequest, $validated) {
+        DB::transaction(function () use ($request, $documentRequest, $validated) {
             $current = DocumentRequest::query()->lockForUpdate()->findOrFail($documentRequest->getKey());
             $next = DocumentRequestStatus::from($validated['status']);
 
@@ -59,6 +60,7 @@ class DocumentRequestController extends Controller
 
             $current->status = $next;
             $current->save();
+            AuditLog::record($request->user()->id,'document.'.$next->value,'document:'.$current->reference);
             DB::table('service_notifications')->insert([
                 'user_id' => $current->user_id,
                 'message' => 'Document '.$current->reference.': '.$next->value,

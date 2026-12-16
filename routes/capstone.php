@@ -18,5 +18,7 @@ Route::middleware(['auth','verified'])->group(function(){
         Route::patch('/officials/{official}',[CapstoneController::class,'updateOfficial'])->name('official.update');
         Route::patch('/incidents/{incident}',[CapstoneController::class,'incident'])->name('incident');
         Route::get('/reports/csv',[CapstoneController::class,'export'])->name('export');
+        Route::get('/audit',[CapstoneController::class,'audit'])->name('audit');
+        Route::get('/reports/released',[CapstoneController::class,'released'])->name('released');
     });
 });

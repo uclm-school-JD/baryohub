@@ -236,6 +236,10 @@ git commit -m "Describe your change"
 git push -u origin feature/your-task
 ```
 
+## Release preparation (December 16, 2026)
+
+This release candidate adds approved test fixtures, administrative audit logs with date filtering, staff creation and enable/disable controls, email password setup/reset links, released-document CSV, expanded profile fields and administrative navigation. Run migrations and the full suite; SMTP and live Railway QA remain required. See [FINAL_SUBMISSION.md](FINAL_SUBMISSION.md).
+
 ## Project status and final deliverables
 
 - [x] GitHub repository and upgraded application branch

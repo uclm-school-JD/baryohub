@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\AuditLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -43,9 +44,10 @@ class CapstoneController extends Controller
     {
         abort_unless($user->role===User::ROLE_RESIDENT,404);
         $data=$request->validate(['approval_status'=>['required',Rule::in(['pending','approved','rejected'])]]);
-        DB::transaction(function() use($user,$data){
+        DB::transaction(function() use($request,$user,$data){
             DB::table('users')->where('id',$user->id)->where('role',User::ROLE_RESIDENT)->update([...$data,'updated_at'=>now()]);
             DB::table('service_notifications')->insert(['user_id'=>$user->id,'message'=>'Account status: '.$data['approval_status'],'created_at'=>now(),'updated_at'=>now()]);
+            AuditLog::record($request->user()->id,'resident.'.$data['approval_status'],'user:'.$user->id);
         });
         return back()->with('status','Account status updated.');
     }
@@ -56,13 +58,15 @@ class CapstoneController extends Controller
         $data=$request->validate(['is_indigent'=>['required','boolean']]);
         abort_unless(DB::table('resident_profiles')->where('user_id',$user->id)->exists(),404);
         DB::table('resident_profiles')->where('user_id',$user->id)->update([...$data,'updated_at'=>now()]);
+        AuditLog::record($request->user()->id,'resident.classification','user:'.$user->id);
         return back()->with('status','Resident classification updated.');
     }
 
     public function official(Request $request)
     {
         $data=$request->validate(['name'=>['required','string','max:150'],'position'=>['required','string','max:100']]);
-        DB::table('barangay_officials')->insert([...$data,'created_at'=>now(),'updated_at'=>now()]);
+        $id=DB::table('barangay_officials')->insertGetId([...$data,'created_at'=>now(),'updated_at'=>now()]);
+        AuditLog::record($request->user()->id,'official.created','official:'.$id);
         return back()->with('status','Official added.');
     }
 
@@ -71,6 +75,7 @@ class CapstoneController extends Controller
         $data=$request->validate(['name'=>['required','string','max:150'],'position'=>['required','string','max:100'],'active'=>['required','boolean']]);
         abort_unless(DB::table('barangay_officials')->where('id',$official)->exists(),404);
         DB::table('barangay_officials')->where('id',$official)->update([...$data,'updated_at'=>now()]);
+        AuditLog::record($request->user()->id,'official.updated','official:'.$official);
         return back()->with('status','Official updated.');
     }
 
@@ -78,10 +83,11 @@ class CapstoneController extends Controller
     {
         $data=$request->validate(['status'=>['required',Rule::in(['submitted','under_review','resolved'])]]);
         abort_unless(DB::table('incident_reports')->where('id',$incident)->exists(),404);
-        DB::transaction(function() use($incident,$data){
+        DB::transaction(function() use($request,$incident,$data){
             $row=DB::table('incident_reports')->where('id',$incident)->lockForUpdate()->first();
             DB::table('incident_reports')->where('id',$incident)->update([...$data,'updated_at'=>now()]);
             DB::table('service_notifications')->insert(['user_id'=>$row->user_id,'message'=>'Incident report #'.$incident.': '.$data['status'],'created_at'=>now(),'updated_at'=>now()]);
+            AuditLog::record($request->user()->id,'incident.'.$data['status'],'incident:'.$incident);
         });
         return back()->with('status','Incident status updated.');
     }
@@ -97,5 +103,28 @@ class CapstoneController extends Controller
             }
             fclose($out);
         },'baryohub-document-report.csv',['Content-Type'=>'text/csv; charset=UTF-8']);
+    }
+
+    public function audit(Request $request) {
+        $filters=$request->validate(['from'=>['nullable','date'],'to'=>['nullable','date',...($request->filled('from')?['after_or_equal:from']:[])]]);
+        $logs=DB::table('audit_logs')->leftJoin('users','audit_logs.actor_id','=','users.id')
+            ->select('audit_logs.*','users.name as actor')
+            ->when($filters['from'] ?? null,fn($q,$date)=>$q->whereDate('audit_logs.created_at','>=',$date))
+            ->when($filters['to'] ?? null,fn($q,$date)=>$q->whereDate('audit_logs.created_at','<=',$date))
+            ->orderByDesc('audit_logs.id')->paginate(25)->withQueryString();
+        return view('admin.audit',compact('logs','filters'));
+    }
+    public function released() {
+        return response()->streamDownload(function(){
+            $out=fopen('php://output','w');
+            fputcsv($out,['Reference','Document type','Purpose','Resident','Date released'],',','"','');
+            $rows=DB::table('document_requests')->join('users','users.id','=','document_requests.user_id')->where('document_requests.status','released')
+                ->select('document_requests.reference','document_requests.type','document_requests.purpose','users.name','document_requests.updated_at')->orderBy('document_requests.id')->cursor();
+            foreach($rows as $row){
+                $cells=[$row->reference,$row->type,$row->purpose,$row->name,$row->updated_at];
+                fputcsv($out,array_map(fn($v)=>preg_match('/^[=+\-@\t\r\n]/',(string)$v)?"'".$v:(string)$v,$cells),',','"','');
+            }
+            fclose($out);
+        },'baryohub-released-documents.csv',['Content-Type'=>'text/csv; charset=UTF-8']);
     }
 }

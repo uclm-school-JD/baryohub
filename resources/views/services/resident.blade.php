@@ -9,6 +9,8 @@
 @foreach(['birth_date'=>'Birth date','sex'=>'Sex (Female, Male, Prefer not to say)','civil_status'=>'Civil status (Single, Married, Widowed, Separated, Other)','barangay'=>'Barangay','address'=>'Address','contact_no'=>'Contact number'] as $field=>$label)
 <label>{{ $label }}<input class="block rounded border-gray-300 w-full" required name="{{ $field }}" type="{{ $field==='birth_date'?'date':'text' }}" value="{{ old($field,$profile?->$field) }}"></label>
 @endforeach
+<label>Postal code (optional)<input class="block rounded border-gray-300 w-full" name="postal_code" inputmode="numeric" maxlength="4" value="{{ old('postal_code',$profile?->postal_code) }}"></label>
+<label>Occupation (optional)<input class="block rounded border-gray-300 w-full" name="occupation" maxlength="100" value="{{ old('occupation',$profile?->occupation) }}"></label>
 <x-primary-button>Save personal data</x-primary-button></form>
 @if($profile && auth()->user()->approval_status==='approved')<a class="underline" href="{{ route('resident-services.card') }}">View printable resident record card</a>@endif
 </section>

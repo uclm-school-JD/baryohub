@@ -16,6 +16,12 @@
             </p>
         @enderror
 
+        @foreach($errors->all() as $error)<p class="text-red-700">{{ $error }}</p>@endforeach
+        <section class="bg-white rounded-2xl p-5 shadow-sm"><h2 class="font-bold text-lg">Create staff account</h2><p class="text-sm">Staff set their own password using a secure email link.</p>
+            <form method="POST" action="{{ route('admin.staff.store') }}" class="grid gap-3 mt-4">@csrf
+                <label>Name <input class="block w-full rounded" name="name" required value="{{ old('name') }}"></label>
+                <label>Email <input class="block w-full rounded" type="email" name="email" required value="{{ old('email') }}"></label>
+                <x-primary-button>Create staff</x-primary-button></form></section>
         <section aria-labelledby="accounts-heading" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
             <h2 id="accounts-heading" class="text-lg font-bold text-slate-900">Resident and staff accounts</h2>
             <p class="mt-2 text-sm leading-6 text-slate-600">Staff can open the office queue and update document request statuses.</p>
@@ -39,7 +45,7 @@
                             <p class="text-sm text-slate-600">{{ $user->email }}</p>
                             <p class="mt-1 text-sm font-medium text-slate-700">{{ ucfirst($user->role) }}</p>
                         </div>
-                        <form method="POST" action="{{ route('admin.staff.update', $user) }}">
+                        <div class="flex flex-wrap gap-2 items-center"><form method="POST" action="{{ route('admin.staff.update', $user) }}">
                             @csrf
                             @method('PATCH')
 
@@ -51,6 +57,14 @@
                                 <x-secondary-button type="submit" aria-label="Grant staff access to {{ $user->name }}">Grant staff access</x-secondary-button>
                             @endif
                         </form>
+                        @if($user->role === \App\Models\User::ROLE_STAFF)
+                            <form method="POST" action="{{ route('admin.staff.active',$user) }}">@csrf @method('PATCH')
+                                <input type="hidden" name="is_active" value="{{ $user->is_active ? 0 : 1 }}">
+                                <x-secondary-button type="submit">{{ $user->is_active ? 'Disable account' : 'Enable account' }}</x-secondary-button>
+                            </form>
+                            @if($user->is_active)<form method="POST" action="{{ route('admin.staff.reset',$user) }}">@csrf<x-secondary-button type="submit">Send password reset</x-secondary-button></form>@endif
+                        @endif
+                        </div>
                     </li>
                 @empty
                     <li class="py-4 text-sm text-slate-600">No resident or staff accounts found.</li>
