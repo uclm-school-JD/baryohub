@@ -1,6 +1,6 @@
 # BaryoHub database setup and deployment
 
-Working branch: `feature/capstone-completion`. Laravel 12, PHP 8.2+.
+Working branch: `main`. Laravel 12, PHP 8.2+.
 
 ## Local XAMPP MySQL
 
@@ -25,7 +25,7 @@ After local migrations and a successful database check, open a second terminal a
 
 ## Railway MySQL deployment
 
-Use the existing Railway project if available. Deploy the GitHub repository and select the feature/capstone-completion branch. Add a MySQL database in the same project (or reuse an existing one). The following variables belong in the **BaryoHub web service**, not in the database service. These examples assume the database service is named MySQL; adjust reference names if different.
+Use the existing Railway project if available. Deploy the GitHub repository and select the main branch. Add a MySQL database in the same project (or reuse an existing one). The following variables belong in the **BaryoHub web service**, not in the database service. These examples assume the database service is named MySQL; adjust reference names if different.
 
 ```dotenv
 APP_NAME=BaryoHub
@@ -60,3 +60,6 @@ After deploying, confirm the pre-deploy logs show both MySQL checks OK, check th
 - Railway configuration: available; account provisioning, build and live deployment not yet verified.
 
 Official references: https://docs.railway.com/databases/mysql and https://railpack.com/languages/php/
+
+## Release verification
+December 16, 2026: 56 Laravel tests passed (237 assertions) and the frontend build passed on the merged release candidate. Live Railway, production MySQL and SMTP have not been independently verified. Use the current main branch and test all three roles with fictional data.

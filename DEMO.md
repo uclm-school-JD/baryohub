@@ -15,3 +15,7 @@ Use fictional test accounts and sample data only.
 10. Verify the live deployment separately and record its URL.
 
 Do not mark QA as passed until each check has actually been performed.
+
+9. Create a fictional staff account and test email setup/reset with configured mail delivery, activation/deactivation, and access denial.
+10. Filter audit logs by date; download the released-document CSV and verify that only released records appear.
+11. Record desktop/mobile smoke-test results and production deployment URL separately. The automated suite passed 56 tests with 237 assertions on December 16, 2026.

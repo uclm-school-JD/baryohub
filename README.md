@@ -4,11 +4,11 @@
 
 ![Laravel 12](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white) ![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-06B6D4?logo=tailwindcss&logoColor=white)
 
-[Source code](https://github.com/uclm-school-JD/baryohub/tree/fix/full-system-review) · [Restoration pull request](https://github.com/uclm-school-JD/baryohub/pull/2) · [Automated checks](https://github.com/uclm-school-JD/baryohub/actions) · [Deployment guide](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/CAPSTONE_DEPLOYMENT.md)
+[Source code](https://github.com/uclm-school-JD/baryohub/tree/main) · [Restoration pull request](https://github.com/uclm-school-JD/baryohub/pull/2) · [Automated checks](https://github.com/uclm-school-JD/baryohub/actions) · [Deployment guide](https://github.com/uclm-school-JD/baryohub/blob/main/CAPSTONE_DEPLOYMENT.md)
 
 BaryoHub is a web-based capstone project at the University of Cebu – Lapu-Lapu and Mandaue (UCLM). It aims to simplify barangay transactions in Cebu City by connecting residents, barangay staff, and administrators through a centralized digital portal.
 
-> **Project status: Pre-release / under verification.** The current application is on the [`fix/full-system-review`](https://github.com/uclm-school-JD/baryohub/tree/fix/full-system-review) branch. The restoration is proposed in [pull request #2](https://github.com/uclm-school-JD/baryohub/pull/2). As of December 3, 2026, the most recently checked automated build/test run failed; a successful live Railway deployment has not been verified. Features below describe source-code implementation, not a guarantee of runtime readiness.
+> **Project status: Tested capstone release candidate.** Pull request #2 has been merged into `main`. On December 16, 2026, the release candidate passed the frontend production build and 56 Laravel tests (237 assertions). Local MySQL, actual SMTP delivery, responsive manual QA and a live Railway deployment remain to be verified.
 
 ## Latest improvements
 
@@ -109,7 +109,7 @@ git --version
 
 ```powershell
 cd C:\xampp\htdocs
-git clone --branch fix/full-system-review https://github.com/uclm-school-JD/baryohub.git
+git clone --branch main https://github.com/uclm-school-JD/baryohub.git
 cd baryohub
 code .
 ```
@@ -118,8 +118,8 @@ If the repository is already cloned, first commit or stash local work, then run:
 
 ```powershell
 git fetch origin
-git switch fix/full-system-review
-git pull origin fix/full-system-review
+git switch main
+git pull origin main
 ```
 
 ### 2. Install dependencies and configure the environment
@@ -134,7 +134,7 @@ For a new installation with an empty `APP_KEY`, run `php artisan key:generate`. 
 
 ### 3. Configure MySQL
 
-Create a database named `baryohub_laravel` in phpMyAdmin by importing [`database/create-local-mysql.sql`](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/database/create-local-mysql.sql). Edit the local `.env` file:
+Create a database named `baryohub_laravel` in phpMyAdmin by importing [`database/create-local-mysql.sql`](https://github.com/uclm-school-JD/baryohub/blob/main/database/create-local-mysql.sql). Edit the local `.env` file:
 
 ```dotenv
 APP_NAME=BaryoHub
@@ -187,7 +187,7 @@ php artisan route:list
 php artisan test
 ```
 
-The repository includes feature tests for registration, profile, document requests, barangay announcements, role dashboards, administrator provisioning, and additional capstone modules (approval, access control, incident handling, printable card and CSV download). GitHub Actions is configured to run the frontend build and PHP feature tests on pushes and pull requests. The run for repair commit `acf2d0f` failed. Inspect the [Actions logs](https://github.com/uclm-school-JD/baryohub/actions), resolve failures, and rerun checks before merging or deploying. Manual QA remains pending.
+The repository includes feature tests for registration, profile, document requests, barangay announcements, role dashboards, administrator provisioning, and additional capstone modules (approval, access control, incident handling, printable card and CSV download). GitHub Actions is configured to run the frontend build and PHP feature tests on pushes and pull requests. The December 16 release candidate passed 56 tests with 237 assertions. [Verified Actions run](https://github.com/uclm-school-JD/baryohub/actions/runs/49689549049). Manual QA remains pending.
 
 Use fictional data to demonstrate the workflow:
 
@@ -202,23 +202,23 @@ Use fictional data to demonstrate the workflow:
 
 | Member / workstream | Status |
 | --- | --- |
-| Member 1 – Backend (Modules 6–7) | Core resident services and admin backend added; audit logs with date filtering and full staff account lifecycle remain incomplete |
-| Member 2 – Frontend (Modules 6–7) | Resident and admin screens added; full PDS and persistent sidebar across all subpages remain incomplete; role-specific dashboard sidebars are implemented; responsive QA pending |
-| Member 3 – Testing | Feature tests added; full coverage and passing test execution pending |
+| Member 1 – Backend (Modules 6–7) | Core services, staff creation/activation/reset, date-filtered audit log and released report implemented; SMTP delivery needs live verification |
+| Member 2 – Frontend (Modules 6–7) | Resident and admin screens, expanded basic PDS and admin sidebar implemented; responsive QA and any additional required PDS fields remain to verify |
+| Member 3 – Testing | 56 tests passed; coverage is not exhaustive |
 | Member 4 – QA and documentation | Guides added; manual QA, CSV compatibility checks and live deployment verification pending |
 
 The original IT-ELEC school-queue assignments were adapted to the BaryoHub barangay-service context. Queue-specific TV display requirements are not represented as completed features.
 
 ## Documentation
 
-- [Administrator guide](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/ADMIN_GUIDE.md)
-- [Resident user guide](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/USER_GUIDE.md)
-- [Demonstration and QA checklist](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/DEMO.md)
-- [Deployment checklist](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/CAPSTONE_DEPLOYMENT.md)
+- [Administrator guide](https://github.com/uclm-school-JD/baryohub/blob/main/ADMIN_GUIDE.md)
+- [Resident user guide](https://github.com/uclm-school-JD/baryohub/blob/main/USER_GUIDE.md)
+- [Demonstration and QA checklist](https://github.com/uclm-school-JD/baryohub/blob/main/DEMO.md)
+- [Deployment checklist](https://github.com/uclm-school-JD/baryohub/blob/main/CAPSTONE_DEPLOYMENT.md)
 
 ## Deployment and privacy
 
-Railway deployment configuration is included in [`railway.toml`](https://github.com/uclm-school-JD/baryohub/blob/fix/full-system-review/railway.toml), with automatic migrations and MySQL verification. Configure the web service with the correct application branch, MySQL service references, a stable APP_KEY, the actual HTTPS APP_URL, and production email settings. Follow the deployment checklist to configure the PHP runtime, database, HTTPS, application key, SMTP, public web root, asset build and migrations. No verified public live URL is currently documented. Deploy the repair branch only after its checks pass; if the restoration pull request has not been merged, do not deploy from the default main branch.
+Railway deployment configuration is included in [`railway.toml`](https://github.com/uclm-school-JD/baryohub/blob/main/railway.toml), with automatic migrations and MySQL verification. Configure the web service with the correct application branch, MySQL service references, a stable APP_KEY, the actual HTTPS APP_URL, and production email settings. Follow the deployment checklist to configure the PHP runtime, database, HTTPS, application key, SMTP, public web root, asset build and migrations. No verified public live URL is currently documented. Deploy the `main` branch after checking the latest workflow run.
 
 The system handles potentially sensitive resident information. Use fictional records for demonstrations. Before production use, establish authorized access, privacy and retention procedures, secure backups, and a security review. The incident module is not an emergency response service.
 
@@ -227,8 +227,8 @@ The system handles potentially sensitive resident information. Use fictional rec
 Create a feature branch, make focused changes, run tests, and open a pull request for review. Do not commit credentials or real resident data.
 
 ```powershell
-git switch fix/full-system-review
-git pull origin fix/full-system-review
+git switch main
+git pull origin main
 git switch -c feature/your-task
 # Make and test your changes
 git add .
@@ -247,10 +247,11 @@ This release candidate adds approved test fixtures, administrative audit logs wi
 - [x] Basic administrator, resident, demo and deployment guides
 - [x] Additional automated test files and CI workflow
 - [x] Targeted registration, account seeding, request workflow and HTTPS repairs
-- [ ] Remaining feature gaps and full test coverage
-- [ ] Resolve failing automated checks and verify passing tests
+- [x] Implement targeted release gaps (staff lifecycle, audit, expanded PDS, admin navigation, released report)
+- [ ] Confirm any remaining institution-specific requirements and manual coverage
+- [x] Resolve failing automated checks and verify passing tests on the release candidate
 - [ ] Complete manual quality assurance
-- [ ] Review and merge upgraded application into the default branch
+- [x] Review and merge upgraded application into the default branch
 - [ ] Successful Railway deployment and verified live link
 - [ ] Final manuscript and presentation slides
 
