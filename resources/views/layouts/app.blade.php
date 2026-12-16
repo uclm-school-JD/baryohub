@@ -29,7 +29,7 @@
 
             <!-- Page Content -->
             <main>
-                @if(auth()->check() && auth()->user()->hasVerifiedEmail() && auth()->user()->role === \App\Models\User::ROLE_ADMIN && !request()->routeIs('admin.dashboard'))
+                @if(auth()->check() && auth()->user()->role === \App\Models\User::ROLE_ADMIN && !request()->routeIs('admin.dashboard'))
                     <div class="max-w-7xl mx-auto grid lg:grid-cols-[220px_minmax(0,1fr)] gap-4 p-4">
                         <aside aria-label="Administration" class="bg-white rounded-xl p-4 h-fit space-y-3"><h2 class="font-bold">Administration</h2>
                             @foreach(['admin.dashboard'=>'Dashboard','capstone.admin.index'=>'Residents and officials','admin.staff.index'=>'Staff accounts','office.requests.index'=>'Document queue','admin.barangay-updates.index'=>'Announcements','capstone.admin.audit'=>'Audit log'] as $name=>$label)

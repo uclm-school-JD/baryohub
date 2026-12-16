@@ -3,67 +3,42 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
-use Illuminate\Auth\Events\Verified;
+use App\Enums\DocumentType;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class EmailVerificationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_email_verification_screen_can_be_rendered(): void
+    public function test_legacy_verification_page_redirects_to_dashboard(): void
     {
-        $user = User::factory()->unverified()->create();
-
-        $response = $this->actingAs($user)->get('/verify-email');
-
-        $response->assertStatus(200);
+        $user=User::factory()->unverified()->create();
+        $this->actingAs($user)->get('/verify-email')->assertRedirect(route('dashboard'));
+        $this->assertNull($user->fresh()->email_verified_at);
     }
 
-    public function test_log_mailer_explains_where_to_find_the_verification_link(): void
+    public function test_unverified_resident_can_access_dashboard_services_and_profile(): void
     {
-        config(['mail.default' => 'log']);
-
-        $this->actingAs(User::factory()->unverified()->create())
-            ->get(route('verification.notice'))
-            ->assertOk()
-            ->assertSee('Open the verification link in the application log')
-            ->assertSee('Change Email Address');
+        $user=User::factory()->unverified()->create();
+        $this->actingAs($user)->get(route('dashboard'))->assertOk()->assertSeeText('Resident dashboard')->assertDontSeeText('Email verified');
+        $this->get(route('resident-services.index'))->assertOk();
+        $this->get(route('profile.edit'))->assertOk()->assertDontSeeText('Your email address is unverified.');
+        $this->assertNull($user->fresh()->email_verified_at);
     }
 
-    public function test_email_can_be_verified(): void
+    public function test_pending_unverified_resident_still_requires_admin_approval(): void
     {
-        $user = User::factory()->unverified()->create();
-
-        Event::fake();
-
-        $verificationUrl = URL::temporarySignedRoute(
-            'verification.verify',
-            now()->addMinutes(60),
-            ['id' => $user->id, 'hash' => sha1($user->email)]
-        );
-
-        $response = $this->actingAs($user)->get($verificationUrl);
-
-        Event::assertDispatched(Verified::class);
-        $this->assertTrue($user->fresh()->hasVerifiedEmail());
-        $response->assertRedirect(route('dashboard', absolute: false).'?verified=1');
+        $user=User::factory()->unverified()->create(['approval_status'=>'pending']);
+        $this->actingAs($user)->post(route('requests.store'),['type'=>DocumentType::BarangayClearance->value,'purpose'=>'Demo'])->assertForbidden();
+        $this->get(route('admin.dashboard'))->assertForbidden();
     }
 
-    public function test_email_is_not_verified_with_invalid_hash(): void
+    public function test_approved_unverified_resident_can_submit_documents(): void
     {
-        $user = User::factory()->unverified()->create();
-
-        $verificationUrl = URL::temporarySignedRoute(
-            'verification.verify',
-            now()->addMinutes(60),
-            ['id' => $user->id, 'hash' => sha1('wrong-email')]
-        );
-
-        $this->actingAs($user)->get($verificationUrl);
-
-        $this->assertFalse($user->fresh()->hasVerifiedEmail());
+        $user=User::factory()->unverified()->create(['approval_status'=>'approved']);
+        $this->actingAs($user)->post(route('requests.store'),['type'=>DocumentType::BarangayClearance->value,'purpose'=>'Demo'])->assertRedirect(route('requests.index'));
+        $this->assertDatabaseHas('document_requests',['user_id'=>$user->id,'purpose'=>'Demo']);
+        $this->assertNull($user->fresh()->email_verified_at);
     }
 }

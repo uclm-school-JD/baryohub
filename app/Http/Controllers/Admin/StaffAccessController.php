@@ -65,7 +65,7 @@ class StaffAccessController extends Controller
             $staff->save();
             AuditLog::record($request->user()->id,'staff.created','user:'.$staff->id);
         });
-        return back()->with('status','Staff account created. Send a password setup link below; email verification is required.');
+        return back()->with('status','Staff account created. Send a password setup link below.');
     }
     public function active(Request $request, User $user): RedirectResponse {
         abort_unless($user->role===User::ROLE_STAFF,404);

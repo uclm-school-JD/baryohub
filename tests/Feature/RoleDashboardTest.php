@@ -39,10 +39,10 @@ class RoleDashboardTest extends TestCase
         $this->get(route('office.requests.index'))->assertOk();
     }
 
-    public function test_unverified_staff_must_verify_email(): void
+    public function test_unverified_staff_can_access_their_role_dashboard(): void
     {
         $staff = User::factory()->unverified()->create(['role' => User::ROLE_STAFF]);
-        $this->actingAs($staff)->get(route('staff.dashboard'))->assertRedirect(route('verification.notice'));
+        $this->actingAs($staff)->get(route('staff.dashboard'))->assertOk()->assertSeeText('Staff dashboard');
     }
 
     public function test_guests_must_sign_in(): void

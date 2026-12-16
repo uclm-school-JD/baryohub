@@ -31,7 +31,7 @@
         </form>
     </aside>
     <div class="bh-role-content">
-        <div class="bh-role-heading"><div><p class="bh-role-eyebrow">{{ $role }} portal</p><h1>{{ $title }}</h1><p>{{ $description }}</p></div><span class="bh-role-verified">✓ Email verified</span></div>
+        <div class="bh-role-heading"><div><p class="bh-role-eyebrow">{{ $role }} portal</p><h1>{{ $title }}</h1><p>{{ $description }}</p></div><span class="bh-role-verified">✓ Signed in</span></div>
         {{ $slot }}
     </div>
 </div>

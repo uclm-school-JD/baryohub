@@ -32,7 +32,8 @@ class RegistrationTest extends TestCase
         $this->assertAuthenticated();
         $this->assertDatabaseHas('users', ['email' => 'test@example.com', 'role' => 'resident', 'approval_status' => 'pending']);
         $response->assertRedirect(route('dashboard', absolute: false));
-        Notification::assertSentTo(auth()->user(), VerifyEmail::class);
-        $this->get('/dashboard')->assertRedirect(route('verification.notice'));
+        Notification::assertNotSentTo(auth()->user(), VerifyEmail::class);
+        $this->assertNull(auth()->user()->fresh()->email_verified_at);
+        $this->get('/dashboard')->assertOk()->assertSeeText('Resident dashboard');
     }
 }

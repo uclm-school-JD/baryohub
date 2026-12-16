@@ -4,7 +4,7 @@ use App\Http\Controllers\Admin\CapstoneController;
 use App\Http\Controllers\ResidentServicesController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth','verified'])->group(function(){
+Route::middleware(['auth'])->group(function(){
     Route::get('/resident-services',[ResidentServicesController::class,'index'])->name('resident-services.index');
     Route::post('/resident-services/profile',[ResidentServicesController::class,'saveProfile'])->name('resident-services.profile');
     Route::post('/resident-services/incidents',[ResidentServicesController::class,'report'])->name('resident-services.incidents');

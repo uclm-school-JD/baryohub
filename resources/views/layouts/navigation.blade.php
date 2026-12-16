@@ -15,7 +15,6 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard', 'staff.dashboard', 'admin.dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    @if (auth()->user()->hasVerifiedEmail())
                         @if (auth()->user()->role === \App\Models\User::ROLE_RESIDENT)
                             <x-nav-link :href="route('requests.index')" :active="request()->routeIs('requests.index')">Documents</x-nav-link>
                             <x-nav-link :href="route('resident-services.index')" :active="request()->routeIs('resident-services.*')">Resident services</x-nav-link>
@@ -27,7 +26,6 @@
                         @can('manage-staff-access')
                             <x-nav-link :href="route('capstone.admin.index')" :active="request()->routeIs('capstone.admin.*')">Management</x-nav-link>
                         @endcan
-                    @endif
 
                 </div>
             </div>
@@ -87,7 +85,6 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard', 'staff.dashboard', 'admin.dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
-                    @if (auth()->user()->hasVerifiedEmail())
                         @if (auth()->user()->role === \App\Models\User::ROLE_RESIDENT)
                             <x-responsive-nav-link :href="route('requests.index')" :active="request()->routeIs('requests.index')">Documents</x-responsive-nav-link>
                             <x-responsive-nav-link :href="route('resident-services.index')" :active="request()->routeIs('resident-services.*')">Resident services</x-responsive-nav-link>
@@ -99,7 +96,6 @@
                         @can('manage-staff-access')
                             <x-responsive-nav-link :href="route('capstone.admin.index')" :active="request()->routeIs('capstone.admin.*')">Management</x-responsive-nav-link>
                         @endcan
-                    @endif
 
         </div>
 
