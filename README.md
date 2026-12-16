@@ -31,7 +31,7 @@ BaryoHub is a web-based capstone project at the University of Cebu – Lapu-Lapu
 
 | Module | Features implemented in source code |
 | --- | --- |
-| Authentication | Registration, login, email verification, password reset, and basic profile management |
+| Authentication | Registration, login without mandatory email verification, password reset, and basic profile management |
 | Resident services | Document requests, reference numbers, status tracking, basic personal data sheet, and notifications |
 | Document processing | Barangay clearance, certificate of residency, certificate of indigency; office request queue, filtering, and status updates |
 | Administration | Dashboard statistics, resident account approval, resident search, staff access management, and barangay announcements |
@@ -55,7 +55,7 @@ New registrations receive the resident role and require administrative approval 
 
 ## Role-specific dashboards
 
-One login form uses the account role to select the default dashboard (an existing intended URL may be honored). Email verification and server-side authorization remain required.
+One login form uses the account role to select the default dashboard (an existing intended URL may be honored). Email verification is not required; role authorization and resident approval remain enforced.
 
 | Role | Dashboard |
 | --- | --- |
@@ -164,7 +164,7 @@ npm.cmd run build
 php artisan serve
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Register a test account and verify its email. With the local log mailer, verification and password-reset links are written to `storage/logs/laravel.log`; configure SMTP for actual email delivery.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Register a test account and open the dashboard directly. With the local log mailer, password-reset links are written to `storage/logs/laravel.log`; configure SMTP for actual email delivery.
 
 ### 5. Create the first administrator
 
@@ -191,7 +191,7 @@ The repository includes feature tests for registration, profile, document reques
 
 Use fictional data to demonstrate the workflow:
 
-1. Register, verify and complete the resident personal data sheet.
+1. Register and complete the resident personal data sheet.
 2. Sign in as administrator and approve the account.
 3. Submit a document request as resident, process it as staff, and check tracking and notifications.
 4. Submit a sample incident and resolve it as administrator.
@@ -258,3 +258,5 @@ This release candidate adds approved test fixtures, administrative audit logs wi
 ---
 
 **BaryoHub | BS Information Technology Capstone Project | UCLM**
+
+Email ownership is not verified during registration. For real resident data, administrators must independently confirm identity and account email before approval or staff access. SMTP remains necessary for emailed password reset/setup links.

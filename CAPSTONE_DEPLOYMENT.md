@@ -45,7 +45,7 @@ SESSION_SECURE_COOKIE=true
 LOG_CHANNEL=stderr
 ```
 
-Generate the key privately with `php artisan key:generate --show` locally (never share it or regenerate an existing deployment key). Remove any stale DB_URL override. Set a real SMTP mailer for actual verification email delivery; never commit secrets. Set APP_URL to the generated domain in the web service's Networking settings.
+Generate the key privately with `php artisan key:generate --show` locally (never share it or regenerate an existing deployment key). Remove any stale DB_URL override. Set a real SMTP mailer for actual password setup and reset email delivery; never commit secrets. Set APP_URL to the generated domain in the web service's Networking settings.
 
 Railpack detects Laravel, installs dependencies and builds Vite assets. The repository's railway.toml runs migrations and the MySQL verification command before starting the app, with /up as the health check. Skip Railpack's additional startup migrations using the variable above. Back up an existing cloud database before deploying schema changes. The cloud MySQL database is separate from XAMPP; data is not automatically copied.
 

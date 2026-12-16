@@ -14,7 +14,7 @@ Sign in at /login; the default destination is /admin/dashboard. Use the sidebar 
 
 Review resident records, approve or reject new accounts, classify indigent residents after independent eligibility verification, and manage officials. Senior counts use recorded birth dates. Open the office queue to process requests; choose the appropriate status and confirm with the resident before marking a document released. Review submitted incidents and update their status. Export document reports using Download CSV.
 
-To assign staff: ask an authorized staff member to register and verify their email, then open Staff management and grant staff access. Their next login leads to /staff/dashboard. Only administrators can manage staff privileges.
+To assign staff: ask an authorized staff member to register and have their identity and email confirmed independently by the administrator, then open Staff management and grant staff access. Their next login leads to /staff/dashboard. Only administrators can manage staff privileges.
 
 ## Persistence and safeguards
 
@@ -23,4 +23,4 @@ Accounts are stored in MySQL and survive restarts, normal migrations and source 
 Never use real resident information in public demos. Limit staff access, configure HTTPS, and establish authorized retention and incident handling procedures before production. The printable card is a prototype record, not an official barangay ID.
 
 ## Staff lifecycle and audits
-Open Staff management to create a staff account, send a password setup/reset link, or enable/disable an account. New staff must verify their email. Configure SMTP before real delivery. Disabled accounts cannot log in and existing sessions are denied on subsequent requests. Re-enable a disabled staff account before revoking its role. From Management, use Audit log to filter administrative actions by date, and Released documents CSV for completed document requests. Audit history starts when the new migration runs; it does not reconstruct previous activity.
+Open Staff management to create a staff account, send a password setup/reset link, or enable/disable an account. Confirm the staff member's identity and email independently before granting access. Configure SMTP before real delivery. Disabled accounts cannot log in and existing sessions are denied on subsequent requests. Re-enable a disabled staff account before revoking its role. From Management, use Audit log to filter administrative actions by date, and Released documents CSV for completed document requests. Audit history starts when the new migration runs; it does not reconstruct previous activity.

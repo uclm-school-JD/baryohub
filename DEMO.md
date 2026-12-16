@@ -3,7 +3,7 @@
 Use fictional test accounts and sample data only.
 
 0. Run php artisan baryohub:db-check; create the administrator using php artisan baryohub:create-admin (or promote a controlled existing account). Use a separate resident and staff account; never share credentials.
-1. Register and verify a resident account.
+1. Register a resident account and confirm immediate dashboard access without email verification.
 2. Complete the personal data form and verify saved values.
 3. Sign in as admin and approve the resident.
 4. Submit a document request as resident; process it as staff; mark it ready and later released.
